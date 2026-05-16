@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>نموذج بيانات</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #111;
+        color: #fff;
+        padding: 20px;
+    }
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        background: #222;
+        color: #fff;
+        border: 1px solid #444;
+    }
+    button {
+        padding: 12px;
+        background: #00c853;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 10px;
+    }
+    button:hover {
+        background: #00e676;
+    }
+</style>
+</head>
+<body>
+
+<h2>نموذج إدخال بيانات</h2>
+
+<input type="text" id="name" placeholder="الاسم">
+<input type="text" id="phone" placeholder="رقم الجوال">
+<input type="text" id="id" placeholder="رقم الهوية">
+<textarea id="notes" placeholder="ملاحظات"></textarea>
+
+<button onclick="downloadData()">سحب البيانات</button>
+
+<script>
+function downloadData() {
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let id = document.getElementById("id").value;
+    let notes = document.getElementById("notes").value;
+
+    let content =
+`=== DATA EXPORT ===
+Name: ${name}
+Phone: ${phone}
+ID: ${id}
+Notes: ${notes}
+Date: ${new Date().toLocaleString()}
+`;
+
+    let blob = new Blob([content], { type: "text/plain" });
+    let link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "data.txt";
+    link.click();
+}
+</script>
+
+</body>
+</html>
